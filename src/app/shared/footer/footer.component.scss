@@ -1,0 +1,15 @@
+.footerBotomFix {
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    background-color: rgb(1, 6, 19);
+    font-size: 0.9rem;
+    color: white;
+    text-align: center;
+    z-index: 1000; /* Ensure it stays above other content */
+    box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.3); /* Optional: Add a shadow for better visibility */
+    padding: 10px 0; /* Optional: Add some padding for better appearance */
+    
+
+}

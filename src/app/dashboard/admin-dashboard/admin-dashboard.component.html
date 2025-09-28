@@ -1,0 +1,44 @@
+<div class="content">
+  <div class="container-fluid">
+    <h2 class="my-4">Admin Dashboard</h2>
+
+    <div class="row g-4">
+      
+      <div class="col-12 col-md-3">
+        <div class="card text-bg-primary shadow-sm">
+          <div class="card-body text-center">
+            <h5 class="card-title">Total Products</h5>
+            <p class="card-text fs-4">{{ totalProducts }}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-3">
+        <div class="card bg-success text-white shadow-sm">
+          <div class="card-body text-center">
+            <h5 class="card-title">Sales Today</h5>
+            <p class="card-text fs-4">{{ salesToday }}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-3">
+        <div class="card bg-warning text-white shadow-sm">
+          <div class="card-body text-center">
+            <h5 class="card-title">Low Stock Items</h5>
+            <p class="card-text fs-4">{{ lowStockCount }}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-3">
+        <div class="card bg-danger text-white shadow-sm">
+          <div class="card-body text-center">
+            <h5 class="card-title">Pending Orders</h5>
+            <p class="card-text fs-4">{{ pendingOrders }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

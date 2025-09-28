@@ -1,0 +1,59 @@
+<div class="container">
+  <h3>Product List</h3>
+
+  <!-- Add Product Form -->
+  <div class="form-container">
+    <input type="text" placeholder="Name" [(ngModel)]="newProduct.name">
+    <input type="text" placeholder="Category" [(ngModel)]="newProduct.category">
+    <input type="number" placeholder="Price" [(ngModel)]="newProduct.price">
+    <input type="number" placeholder="Stock" [(ngModel)]="newProduct.stock">
+    <button class="btn add-btn" (click)="create()">Add Product</button>
+  </div>
+
+  <!-- Product Table -->
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Name</th>
+        <th>Category</th>
+        <th>Price</th>
+        <th>Stock</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of products; index as i">
+        <td>{{ i + 1 }}</td>
+
+        <td>
+          <span *ngIf="editProductData?.id !== p.id">{{ p.name }}</span>
+          <input *ngIf="editProductData?.id === p.id" [(ngModel)]="editProductData!.name">
+        </td>
+
+        <td>
+          <span *ngIf="editProductData?.id !== p.id">{{ p.category }}</span>
+          <input *ngIf="editProductData?.id === p.id" [(ngModel)]="editProductData!.category">
+        </td>
+
+        <td>
+          <span *ngIf="editProductData?.id !== p.id">{{ p.price | currency }}</span>
+          <input *ngIf="editProductData?.id === p.id" type="number" [(ngModel)]="editProductData!.price">
+        </td>
+
+        <td>
+          <span *ngIf="editProductData?.id !== p.id">{{ p.stock }}</span>
+          <input *ngIf="editProductData?.id === p.id" type="number" [(ngModel)]="editProductData!.stock">
+        </td>
+
+        <td>
+          <button *ngIf="editProductData?.id !== p.id" class="btn view-btn" (click)="read(p.id)">View</button>
+          <button *ngIf="editProductData?.id !== p.id" class="btn edit-btn" (click)="edit(p)">Edit</button>
+          <button *ngIf="editProductData?.id === p.id" class="btn save-btn" (click)="saveEdit()">Save</button>
+          <button *ngIf="editProductData?.id === p.id" class="btn cancel-btn" (click)="cancelEdit()">Cancel</button>
+          <button class="btn delete-btn" (click)="delete(p.id)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
